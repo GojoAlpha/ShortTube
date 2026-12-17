@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reelwave</title>
+<meta name="claude:search" content="Reelwave is a sample vertical short-video feed in the style of YouTube Shorts. Scroll through full-screen clips, like them, and follow channels to fill a Following tab. Dark plum look with bright colour panels.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17101f;--ink:#fff7ee;--mute:#b9aac7;--hot:#ff5c7a;--line:rgba(255,247,238,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+body{display:flex;justify-content:center;align-items:center}
+.phone{position:relative;width:100%;max-width:420px;height:100%;max-height:860px;overflow:hidden;background:#000}
+@media(min-width:500px){.phone{border-radius:28px;border:1px solid var(--line)}}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;gap:6px;justify-content:flex-start;padding:14px 12px 28px;background:linear-gradient(#000a,transparent)}
+.top button{background:none;border:0;color:var(--mute);font:700 15px inherit;font-family:inherit;padding:8px 14px;border-radius:99px;cursor:pointer}
+.top button[aria-pressed=true]{color:var(--ink);background:rgba(255,247,238,.16)}
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.short{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:flex-end;overflow:hidden}
+.art{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(120px,40vw,190px);font-weight:800;color:rgba(255,255,255,.22);letter-spacing:-.05em}
+.short::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000b)}
+.info{position:relative;z-index:2;padding:0 76px 28px 18px;width:100%}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.av{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#17101f;display:grid;place-items:center;font-weight:800}
+.sub{margin-left:4px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:700 13px inherit;font-family:inherit;padding:5px 14px;border-radius:99px;cursor:pointer}
+.sub[aria-pressed=true]{background:var(--ink);color:#17101f}
+.title{font-size:19px;line-height:1.25;font-weight:700;max-width:26ch}
+.meta{margin-top:6px;color:#fff9;font-size:13px}
+.rail{position:absolute;right:10px;bottom:30px;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center}
+.rail button{background:rgba(0,0,0,.35);border:0;color:var(--ink);width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.rail span{display:block;font-size:12px;font-weight:700;text-align:center;margin-top:3px}
+.rail .on{background:var(--hot)}
+.empty{height:100%;display:none;place-items:center;text-align:center;padding:40px;color:var(--mute);line-height:1.5}
+.feed{user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.rail .on svg{fill:currentColor}
+.burst{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:96px;color:var(--hot);pointer-events:none;animation:pop .7s ease-out forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+.back{position:absolute;inset:0;z-index:9;background:#0008;display:none}
+.back.open{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:10;max-height:70%;display:flex;flex-direction:column;background:#241a31;border-radius:22px 22px 0 0;padding:14px 18px 18px;transform:translateY(105%);transition:transform .25s}
+.sheet.open{transform:none}
+.sheet h2{font-size:16px;font-weight:700;text-align:center;margin:0 0 12px}
+.cl{list-style:none;padding:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;margin-bottom:12px;min-height:60px}
+.cl li{font-size:14px;line-height:1.4;padding-left:12px;border-left:2px solid var(--hot)}
+.cin{display:flex;gap:8px}
+.cin input{flex:1;min-width:0;background:#17101f;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;padding:10px 14px;border-radius:99px}
+.cin button,.shb{background:var(--hot);color:#fff;border:0;font:700 14px inherit;font-family:inherit;padding:10px 18px;border-radius:99px;cursor:pointer}
+.shb{display:block;width:100%;margin-top:10px;background:rgba(255,247,238,.14)}
+.lnk{font-size:13px;color:var(--mute);word-break:break-all;text-align:center}
+.fr{display:flex;gap:14px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+.fb{flex:none;width:62px;background:none;border:0;color:var(--ink);font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.fb i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#17101f}
+.fb b{font-size:12px;font-weight:700}
+.fb small{font-size:11px;color:var(--mute)}
+.fb.done small{color:var(--hot);font-weight:700}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hint{position:absolute;z-index:4;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:#fff8;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.feed{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="phone">
+  <nav class="top" aria-label="Feed">
+    <button id="tabAll" aria-pressed="true">For you</button>
+    <button id="tabSub" aria-pressed="false">Following</button>
+  </nav>
+  <div class="feed" id="feed"></div>
+  <div class="empty" id="empty"><p>You are not following anyone yet.<br>Tap Follow on a short and it will show up here.</p></div>
+  <div class="back" id="back"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"><h2 id="shT"></h2><div id="shB"></div></div>
+  <div class="hint">Double tap to like, triple tap to share</div>
+</main>
+<script>
+var DATA=[
+ {id:1,ch:"Chai Lab",t:"Make masala chai in 30 seconds",v:"1.2M",l:48200,c:"#ff7a45,#b3175f"},
+ {id:2,ch:"Pixel Paati",t:"Retro game tricks you never knew",v:"860K",l:31900,c:"#3f6dff,#7b2ff7"},
+ {id:3,ch:"Campus Code",t:"One Python line that saves an hour",v:"640K",l:27400,c:"#00b894,#0a6c74"},
+ {id:4,ch:"Beat Box 24",t:"Beat from a steel tumbler",v:"2.1M",l:90100,c:"#ffb703,#e4572e"},
+ {id:5,ch:"Marina Moves",t:"Sunrise run at the beach",v:"410K",l:15300,c:"#ff4d8d,#5a189a"},
+ {id:6,ch:"Data Dosa",t:"What is a neural net in 40 seconds",v:"980K",l:36800,c:"#2ec4b6,#1b3a6b"}
+];
+var subs={},liked={},mode="all",saved={};
+var IC_C='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+var IC_S='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>';
+var CM={1:["Super da, trying tonight","Ginger evlo podanum?"],2:["Idhu theriyaadhu bro","Part 2 podunga"],3:["Exam ku useful","Saved for later"],4:["Semma beat","Tumbler ah vechu ivlo pannalama"],5:["Morning goals","Which beach da?"],6:["Clear ah explain pannirukkinga","Next CNN video venum"]};
+try{saved=JSON.parse(localStorage.getItem("rw_saved")||"{}")}catch(e){}
+try{subs=JSON.parse(localStorage.getItem("rw_subs")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("rw_subs",JSON.stringify(subs))}catch(e){}}
+function fmt(n){return n>=1000?(n/1000).toFixed(1)+"K":n}
+var feed=document.getElementById("feed"),empty=document.getElementById("empty");
+function render(){
+  var list=DATA.filter(function(d){return mode==="all"||subs[d.ch]});
+  feed.style.display=list.length?"block":"none";
+  empty.style.display=list.length?"none":"grid";
+  feed.innerHTML=list.map(function(d){
+    var s=!!subs[d.ch],k=!!liked[d.id];
+    return '<section class="short" data-id="'+d.id+'" style="background:linear-gradient(160deg,'+d.c+')">'+
+    '<div class="art" aria-hidden="true">'+d.ch.charAt(0)+'</div>'+
+    '<div class="rail">'+
+      '<div><button data-like="'+d.id+'" class="'+(k?"on":"")+'" aria-label="Like" aria-pressed="'+k+'">&#9829;</button><span>'+fmt(d.l+(k?1:0))+'</span></div>'+
+      '<div><button data-cm="'+d.id+'" aria-label="Comments">'+IC_C+'</button><span>'+CM[d.id].length+'</span></div>'+'<div><button data-save="'+d.id+'" class="'+(saved[d.id]?"on":"")+'" aria-label="Save" aria-pressed="'+!!saved[d.id]+'">'+IC_S+'</button><span>'+(saved[d.id]?"Saved":"Save")+'</span></div>'+'<div><button data-share="'+d.id+'" aria-label="Share">&#8599;</button><span>Share</span></div>'+
+    '</div>'+
+    '<div class="info"><div class="ch"><div class="av">'+d.ch.charAt(0)+'</div>'+d.ch+
+      '<button class="sub" data-sub="'+d.ch+'" aria-pressed="'+s+'">'+(s?"Following":"Follow")+'</button></div>'+
+      '<p class="title">'+d.t+'</p><p class="meta">'+d.v+' views</p></div></section>';
+  }).join("");
+}
+feed.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b){tap(e);return}
+  if(b.dataset.sub){subs[b.dataset.sub]=!subs[b.dataset.sub];save();var y=feed.scrollTop;render();feed.scrollTop=y}
+  else if(b.dataset.like){liked[b.dataset.like]=!liked[b.dataset.like];var y2=feed.scrollTop;render();feed.scrollTop=y2}
+  else if(b.dataset.share){openShare(+b.dataset.share)}
+  else if(b.dataset.cm){openCm(+b.dataset.cm)}
+  else if(b.dataset.save){saved[b.dataset.save]=!saved[b.dataset.save];try{localStorage.setItem("rw_saved",JSON.stringify(saved))}catch(e){}keep()}
+});
+function setMode(m){mode=m;document.getElementById("tabAll").setAttribute("aria-pressed",m==="all");document.getElementById("tabSub").setAttribute("aria-pressed",m==="sub");render();feed.scrollTop=0}
+document.getElementById("tabAll").onclick=function(){setMode("all")};
+document.getElementById("tabSub").onclick=function(){setMode("sub")};
+var phone=document.querySelector(".phone"),taps=0,tt=null,tapEl=null,xy=[0,0];
+function keep(){var y=feed.scrollTop;render();feed.scrollTop=y}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function tap(e){
+  var s=e.target.closest(".short");if(!s)return;
+  tapEl=s;xy=[e.clientX,e.clientY];taps++;clearTimeout(tt);
+  tt=setTimeout(function(){var n=taps,id=+tapEl.dataset.id;taps=0;
+    if(n===2){liked[id]=true;burst();keep()}
+    else if(n>=3){openShare(id)}
+  },320);
+}
+function burst(){
+  var h=document.createElement("div"),r=phone.getBoundingClientRect();
+  h.className="burst";h.textContent="\u2665";h.style.left=(xy[0]-r.left)+"px";h.style.top=(xy[1]-r.top)+"px";
+  phone.appendChild(h);setTimeout(function(){h.remove()},700);
+}
+function showSheet(t,h){document.getElementById("shT").textContent=t;document.getElementById("shB").innerHTML=h;document.getElementById("sheet").classList.add("open");document.getElementById("back").classList.add("open")}
+function hideSheet(){document.getElementById("sheet").classList.remove("open");document.getElementById("back").classList.remove("open")}
+document.getElementById("back").onclick=hideSheet;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hideSheet()});
+function openCm(id){
+  var l=CM[id];
+  showSheet(l.length+" comments",'<ul class="cl">'+l.map(function(c){return"<li>"+esc(c)+"</li>"}).join("")+'</ul><div class="cin"><input id="ci" placeholder="Add a comment" maxlength="200"><button id="cp">Post</button></div>');
+  document.getElementById("cp").onclick=function(){var v=document.getElementById("ci").value.trim();if(!v)return;l.unshift(v);openCm(id);keep()};
+}
+var FR=[["Arun","#ff7a45"],["Divya","#7aa2ff"],["Karthik","#3ddbb0"],["Meena","#ff7fb0"],["Surya","#ffc933"],["Priya","#b48cff"]],sent={};
+try{sent=JSON.parse(localStorage.getItem("rw_sent")||"{}")}catch(e){}
+function openShare(id){
+  var d=DATA.filter(function(x){return x.id===id})[0],url=location.href.split("#")[0];
+  showSheet("Send to friends",'<p class="lnk">'+esc(d.t)+'</p><div class="fr">'+FR.map(function(f,i){var k=id+"-"+i;return '<button class="fb'+(sent[k]?" done":"")+'" data-k="'+k+'"><i style="background:'+f[1]+'">'+f[0].charAt(0)+'</i><b>'+f[0]+'</b><small>'+(sent[k]?"Sent":"Send")+'</small></button>'}).join("")+'</div><button class="shb" id="cpy">Copy link</button><button class="shb" id="nat">Share to apps</button>');
+  document.querySelector(".fr").onclick=function(e){var b=e.target.closest(".fb");if(!b)return;sent[b.dataset.k]=true;try{localStorage.setItem("rw_sent",JSON.stringify(sent))}catch(_){}b.classList.add("done");b.querySelector("small").textContent="Sent"};
+  document.getElementById("cpy").onclick=function(){var b=this;try{navigator.clipboard.writeText(url).then(function(){b.textContent="Copied"},function(){b.textContent=url})}catch(e){b.textContent=url}};
+  document.getElementById("nat").onclick=function(){try{navigator.share({title:d.t,url:url})}catch(e){this.textContent="Not supported here"}};
+}
+render();
+</script>
+</body>
+</html>
